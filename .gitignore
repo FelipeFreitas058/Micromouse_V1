@@ -1,0 +1,18 @@
+# Pastas de compilação da STM32CubeIDE
+Debug/
+Release/
+
+# Arquivos gerados pelo compilador
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.su
+
+# Arquivos de ambiente local da IDE
+.metadata/
+*.launch
+.settings/
