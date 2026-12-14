@@ -5,9 +5,9 @@ Firmware embarcado desenvolvido em C (STM32 HAL) para um robô autônomo da cate
 ## Principais Funcionalidades
 
 * **Arquitetura Modular em 3 Camadas:**
-  * **BSP (*Board Support Package*):** Abstração dos periféricos do microcontrolador (timers em quadratura, ADC/DMA, I2C, UART, GPIOs).
-  * **Controle e Cinemática:** Odometria diferencial, geração de trajetórias e malhas PID executadas de forma determinística via interrupção de timer.
-  * **Aplicação (`maze_solver`):** Máquina de estados finitos não-bloqueante para exploração e mapeamento.
+  * **BSP (*Board Support Package*):** Abstração dos periféricos do microcontrolador (timers em quadratura, PWM dos motores, ADC/DMA, UART e GPIOs).
+  * **Control (Controle e Cinemática):** Driver da IMU, odometria diferencial, geração de perfis de velocidade e controladores PID executados de forma determinística via interrupção de timer.
+  * **APP (Aplicação):** Máquina de estados finitos não-bloqueante para exploração, centralização e mapeamento do labirinto.
 * **Odometria e Fusão Sensorial:** Cálculo de deslocamento linear via encoders em quadratura combinado à integração da velocidade angular de um giroscópio (IMU) com calibração automática de *bias*, reduzindo erros de deriva em rotações.
 * **Perfis Trapezoidais de Velocidade:** Rampa de aceleração e desaceleração contínua calculada em tempo real por meio da **equação de Torricelli**, evitando derrapagens na arrancada e ultrapassagens (*overshoot*) nas paradas.
 * **Malhas de Controle PID:**
@@ -21,22 +21,35 @@ Firmware embarcado desenvolvido em C (STM32 HAL) para um robô autônomo da cate
 ## Hardware
 
 * **Microcontrolador:** STM32F411 (ARM Cortex-M4 com FPU)
-* **Atuação:** Micromotores DC com caixa de redução, encoders em quadratura e driver ponte H
-* **Sensores:** Unidade de Medida Inercial (IMU 6 eixos) e 4 sensores infravermelhos (2 frontais + 2 diagonais a $45^\circ$)
+* **Atuação:** Micromotores DC com caixa de redução, encoders em quadratura e driver ponte H (DRV8833)
+* **Sensores:** Unidade de Medida Inercial (MPU6050) e 4 sensores infravermelhos (2 frontais + 2 diagonais a $45^\circ$)
 * **Interface e Comunicação:** Módulo Bluetooth (UART), chaves DIP de 4 posições e LEDs indicadores de estado
 
 ## Estrutura do Projeto
 
 ```text
-├── Core/
+├── Core/                          # Arquivos base gerados pelo STM32CubeMX
+│   ├── Inc/                       # Headers de configuração e interrupções (main.h, stm32f4xx_it.h, etc.)
+│   └── Src/                       # Inicialização de periféricos e laço principal (main.c, etc.)
+├── BSP/                           # Drivers de hardware e abstração de periféricos
 │   ├── Inc/
-│   │   ├── bsp_bluetooth.h    # Comunicação serial e telemetria via Bluetooth
-│   │   ├── bsp_encoder.h      # Leitura de pulsos e velocidade das rodas
-│   │   ├── bsp_input.h        # Leitura de botões e chaves DIP
-│   │   ├── bsp_ir_sensor.h    # Aquisição e linearização dos sensores IR
-│   │   ├── bsp_led.h          # Sinalização visual de estados
-│   │   ├── odometry.h         # Estimativa de pose (x, y, theta)
-│   │   ├── motion_control.h   # Perfis trapezoidais (Torricelli) e malhas PID
-│   │   └── maze_solver.h      # Mapeamento 8x8 e máquina de estados de navegação
-│   └── Src/
-│       └── ...                # Implementações correspondentes
+│   │   ├── bsp_bluetooth.h        # Comunicação serial e telemetria via Bluetooth
+│   │   ├── bsp_encoder.h          # Leitura de pulsos e velocidade das rodas
+│   │   ├── bsp_input.h            # Leitura de botões e chaves DIP
+│   │   ├── bsp_ir_sensor.h        # Aquisição e linearização dos sensores IR
+│   │   ├── bsp_led.h              # Sinalização visual de estados
+│   │   └── bsp_motor.h            # Acionamento PWM e direção dos motores
+│   └── Src/                       # Implementações (.c) correspondentes
+├── Control/                       # Cinemática, odometria e malhas de controle em tempo real
+│   ├── Inc/
+│   │   ├── bsp_imu.h              # Comunicação I2C e leitura calibrada do giroscópio/acelerômetro
+│   │   ├── motion_control.h       # Supervisão das malhas de movimento, alinhamento e giros
+│   │   ├── motion_profile.h       # Gerador de perfis trapezoidais (equação de Torricelli)
+│   │   ├── odometry.h             # Estimativa de pose (x, y, theta) e fusão sensorial
+│   │   └── pid.h                  # Implementação genérica de controladores PID
+│   └── Src/                       # Implementações (.c) correspondentes
+└── APP/                           # Lógica de alto nível e navegação autônoma
+    ├── Inc/
+    │   └── maze_solver.h          # Mapeamento 8x8, centralização X/Y e máquina de estados
+    └── Src/                       # Implementação (maze_solver.c)
+```[cite: 1, 2, 3]
