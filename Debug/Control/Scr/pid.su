@@ -1,0 +1,6 @@
+../Control/Scr/pid.c:4:14:Clamp	32	static
+../Control/Scr/pid.c:10:6:PID_Init	40	static
+../Control/Scr/pid.c:23:6:PID_SetDerivativeFilter	24	static
+../Control/Scr/pid.c:28:6:PID_SetTunings	32	static
+../Control/Scr/pid.c:35:6:PID_Reset	24	static
+../Control/Scr/pid.c:44:7:PID_Compute	48	static

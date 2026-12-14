@@ -1,0 +1,14 @@
+../Core/Src/stm32f4xx_it.c:73:6:NMI_Handler	16	static
+../Core/Src/stm32f4xx_it.c:87:6:HardFault_Handler	16	static
+../Core/Src/stm32f4xx_it.c:102:6:MemManage_Handler	16	static
+../Core/Src/stm32f4xx_it.c:117:6:BusFault_Handler	16	static
+../Core/Src/stm32f4xx_it.c:132:6:UsageFault_Handler	16	static
+../Core/Src/stm32f4xx_it.c:147:6:SVC_Handler	16	static
+../Core/Src/stm32f4xx_it.c:160:6:DebugMon_Handler	16	static
+../Core/Src/stm32f4xx_it.c:173:6:PendSV_Handler	16	static
+../Core/Src/stm32f4xx_it.c:186:6:SysTick_Handler	16	static
+../Core/Src/stm32f4xx_it.c:207:6:TIM1_CC_IRQHandler	16	static
+../Core/Src/stm32f4xx_it.c:221:6:I2C2_EV_IRQHandler	16	static
+../Core/Src/stm32f4xx_it.c:235:6:I2C2_ER_IRQHandler	16	static
+../Core/Src/stm32f4xx_it.c:249:6:USART2_IRQHandler	16	static
+../Core/Src/stm32f4xx_it.c:264:6:DMA2_Stream0_IRQHandler	16	static

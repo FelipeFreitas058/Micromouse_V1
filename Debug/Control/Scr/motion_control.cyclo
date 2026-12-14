@@ -1,0 +1,15 @@
+../Control/Scr/motion_control.c:28:14:Clamp	3
+../Control/Scr/motion_control.c:37:14:Compute_SideWall_AngleOffset	7
+../Control/Scr/motion_control.c:70:6:Motion_Init	1
+../Control/Scr/motion_control.c:84:6:Motion_StopAndCoast	1
+../Control/Scr/motion_control.c:91:6:Motion_HoldPosition	1
+../Control/Scr/motion_control.c:106:6:Motion_MoveStraight	1
+../Control/Scr/motion_control.c:129:6:Motion_MoveCells	2
+../Control/Scr/motion_control.c:134:6:Motion_TurnInPlace	1
+../Control/Scr/motion_control.c:155:6:Motion_AlignFrontWall	3
+../Control/Scr/motion_control.c:169:6:Motion_Update1kHz	33
+../Control/Scr/motion_control.c:359:6:Motion_IsTargetReached	1
+../Control/Scr/motion_control.c:363:15:Motion_GetMode	1
+../Control/Scr/motion_control.c:367:6:Motion_SetLinearTunings	1
+../Control/Scr/motion_control.c:372:6:Motion_SetAngularTunings	1
+../Control/Scr/motion_control.c:377:6:Motion_SetWallTunings	1

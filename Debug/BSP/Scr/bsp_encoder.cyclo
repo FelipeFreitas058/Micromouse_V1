@@ -1,0 +1,7 @@
+../BSP/Scr/bsp_encoder.c:20:6:BSP_Encoder_Init	1
+../BSP/Scr/bsp_encoder.c:28:6:BSP_Encoder_Reset	2
+../BSP/Scr/bsp_encoder.c:41:6:BSP_Encoder_Update	3
+../BSP/Scr/bsp_encoder.c:65:9:BSP_Encoder_GetTicks	1
+../BSP/Scr/bsp_encoder.c:69:7:BSP_Encoder_GetDistanceMM	1
+../BSP/Scr/bsp_encoder.c:73:7:BSP_Encoder_GetVelocityMMS	1
+../BSP/Scr/bsp_encoder.c:77:6:BSP_Encoder_IsCountingDown	2

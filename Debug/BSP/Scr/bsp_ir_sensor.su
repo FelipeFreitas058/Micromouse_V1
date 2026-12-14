@@ -1,0 +1,8 @@
+../BSP/Scr/bsp_ir_sensor.c:27:14:Convert_DiffToMM	40	static
+../BSP/Scr/bsp_ir_sensor.c:42:6:BSP_IR_Init	16	static
+../BSP/Scr/bsp_ir_sensor.c:54:6:BSP_IR_UpdateFromISR	32	static
+../BSP/Scr/bsp_ir_sensor.c:76:10:BSP_IR_GetAmbientRaw	24	static
+../BSP/Scr/bsp_ir_sensor.c:80:10:BSP_IR_GetPulseRaw	24	static
+../BSP/Scr/bsp_ir_sensor.c:84:7:BSP_IR_GetFilteredDiff	24	static
+../BSP/Scr/bsp_ir_sensor.c:88:7:BSP_IR_GetDistanceMM	24	static
+../BSP/Scr/bsp_ir_sensor.c:92:6:BSP_IR_HasWall	24	static

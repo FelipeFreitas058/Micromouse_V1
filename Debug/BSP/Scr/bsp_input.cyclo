@@ -1,0 +1,8 @@
+../BSP/Scr/bsp_input.c:9:23:Read_Button_Raw	2
+../BSP/Scr/bsp_input.c:13:6:BSP_Input_Init	1
+../BSP/Scr/bsp_input.c:23:6:BSP_Button_IsPressed	1
+../BSP/Scr/bsp_input.c:31:6:BSP_Button_WasPressed	5
+../BSP/Scr/bsp_input.c:59:6:BSP_Button_WaitForPress	7
+../BSP/Scr/bsp_input.c:102:10:BSP_Button_GetHoldTimeMs	3
+../BSP/Scr/bsp_input.c:113:6:BSP_DIP_IsOn	5
+../BSP/Scr/bsp_input.c:131:9:BSP_DIP_ReadValue	5

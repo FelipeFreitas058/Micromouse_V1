@@ -1,0 +1,6 @@
+../BSP/Scr/bsp_motor.c:16:13:Apply_PWM	3
+../BSP/Scr/bsp_motor.c:26:16:Apply_Deadband_Compensation	6
+../BSP/Scr/bsp_motor.c:48:6:BSP_Motor_Init	1
+../BSP/Scr/bsp_motor.c:60:6:BSP_Motor_SetSpeed	8
+../BSP/Scr/bsp_motor.c:105:6:BSP_Motor_Brake	1
+../BSP/Scr/bsp_motor.c:110:6:BSP_Motor_Coast	1

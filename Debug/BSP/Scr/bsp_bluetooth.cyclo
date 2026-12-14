@@ -1,0 +1,9 @@
+../BSP/Scr/bsp_bluetooth.c:20:6:BSP_BT_Init	1
+../BSP/Scr/bsp_bluetooth.c:37:10:BSP_BT_SendBytes	7
+../BSP/Scr/bsp_bluetooth.c:63:6:BSP_BT_IRQHandler	7
+../BSP/Scr/bsp_bluetooth.c:91:10:BSP_BT_Printf	3
+../BSP/Scr/bsp_bluetooth.c:108:10:BSP_BT_Available	2
+../BSP/Scr/bsp_bluetooth.c:115:6:BSP_BT_ReadByte	3
+../BSP/Scr/bsp_bluetooth.c:125:6:BSP_BT_FlushRx	1
+../BSP/Scr/bsp_bluetooth.c:130:6:BSP_BT_OnTxCompleteISR	2
+../BSP/Scr/bsp_bluetooth.c:141:6:BSP_BT_OnRxCompleteISR	2
